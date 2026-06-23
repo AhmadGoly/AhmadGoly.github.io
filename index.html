@@ -1,22 +1,502 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" class="scroll-smooth">
 <head>
-  <title>Your Name</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahmadreza Golkarnoor | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'terminal-black': '#0a0a0a',
+                        'terminal-blue': '#00b4d8',
+                        'terminal-dark-blue': '#0077b6',
+                        'terminal-green': '#00ff41',
+                    },
+                    fontFamily: {
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 20px;
+            background-color: #00b4d8;
+            animation: blink 1s infinite;
+            vertical-align: middle;
+        }
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+        .terminal-window {
+            border: 1px solid #333;
+            border-radius: 6px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            background: rgba(15, 15, 15, 0.9);
+        }
+        .terminal-header {
+            background: #222;
+            padding: 8px 12px;
+            border-top-left-radius: 6px;
+            border-top-right-radius: 6px;
+            display: flex;
+            gap: 6px;
+        }
+        .dot { height: 12px; width: 12px; border-radius: 50%; }
+        .red { background: #ff5f56; }
+        .yellow { background: #ffbd2e; }
+        .green { background: #27c93f; }
+
+        .section-title::before {
+            content: "> ";
+            color: #00b4d8;
+        }
+
+        /* Scanline Effect */
+        .scanline {
+            width: 100%;
+            height: 100px;
+            z-index: 99;
+            background: linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(0, 180, 216, 0.05) 50%, rgba(0, 0, 0, 0) 100%);
+            opacity: 0.1;
+            position: fixed;
+            bottom: 100%;
+            pointer-events: none;
+            animation: scanline 10s linear infinite;
+        }
+
+        @keyframes scanline {
+            0% { bottom: 100%; }
+            100% { bottom: -100px; }
+        }
+
+        .terminal-window {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .terminal-window:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 180, 216, 0.1);
+        }
+    </style>
 </head>
-<body>
-  <h1>Your Name</h1>
-  <p>Software Engineer</p>
+<body class="font-mono selection:bg-terminal-blue selection:text-white">
+    <div class="scanline"></div>
 
-  <h2>About Me</h2>
-  <p>A short introduction.</p>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-terminal-black/80 backdrop-blur-sm border-b border-white/10 p-4">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="text-terminal-blue font-bold text-xl">
+                <span class="text-white">$</span> ahmadgoly_
+            </div>
+            <div class="hidden md:flex space-x-6 text-sm">
+                <a href="#about" class="hover:text-terminal-blue transition-colors">~/about</a>
+                <a href="#skills" class="hover:text-terminal-blue transition-colors">~/skills</a>
+                <a href="#experience" class="hover:text-terminal-blue transition-colors">~/experience</a>
+                <a href="#projects" class="hover:text-terminal-blue transition-colors">~/projects</a>
+                <a href="#courses" class="hover:text-terminal-blue transition-colors">~/courses</a>
+                <a href="#publications" class="hover:text-terminal-blue transition-colors">~/publications</a>
+                <a href="#contact" class="hover:text-terminal-blue transition-colors">~/contact</a>
+            </div>
+        </div>
+    </nav>
 
-  <h2>Projects</h2>
-  <ul>
-    <li>Project 1</li>
-    <li>Project 2</li>
-  </ul>
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center pt-20 px-4">
+        <div class="max-w-4xl w-full">
+            <div class="terminal-window" data-aos="fade-up">
+                <div class="terminal-header">
+                    <div class="dot red"></div>
+                    <div class="dot yellow"></div>
+                    <div class="dot green"></div>
+                    <div class="ml-2 text-xs text-gray-500">bash — ahmadgoly@linux</div>
+                </div>
+                <div class="p-6 md:p-10">
+                    <div class="mb-4">
+                        <span class="text-terminal-green">ahmadgoly@portfolio</span>:<span class="text-terminal-blue">~</span>$ <span id="command-text"></span><span class="cursor" id="command-cursor"></span>
+                    </div>
+                    <div id="hero-content" class="hidden">
+                        <h1 class="text-4xl md:text-6xl font-bold mb-4 text-white">
+                            Ahmadreza Golkarnoor
+                        </h1>
+                        <div class="text-xl md:text-2xl text-terminal-blue mb-6">
+                            <span id="typing-text"></span><span class="cursor"></span>
+                        </div>
+                    <p id="hero-desc" class="text-gray-400 max-w-2xl mb-8 leading-relaxed"></p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#contact" class="border border-terminal-blue text-terminal-blue px-6 py-2 hover:bg-terminal-blue hover:text-white transition-all">
+                            Contact Me
+                        </a>
+                        <a href="Resume.pdf" target="_blank" class="bg-terminal-blue text-white px-6 py-2 hover:bg-terminal-dark-blue transition-all">
+                            Download CV
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-  <h2>Contact</h2>
-  <p>your@email.com</p>
+    <!-- About Section -->
+    <section id="about" class="py-20 px-4 max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold mb-10 section-title" data-aos="fade-right">ls ~/about</h2>
+        <div class="grid md:grid-cols-2 gap-10 items-center">
+            <div class="space-y-4 text-gray-300" data-aos="fade-up">
+                <p>
+                    I am a highly motivated AI Specialist with a strong background in Computer Engineering. Currently pursuing my M.Sc. at the University of Isfahan, I focus on building robust AI solutions and managing complex GPU infrastructures.
+                </p>
+                <p>
+                    My experience ranges from developing Large Language Model (LLM) applications to optimizing hardware for high-performance computing tasks. I thrive at the intersection of software and hardware, where I can push the boundaries of what's possible with artificial intelligence.
+                </p>
+                <div class="grid grid-cols-2 gap-4 mt-6">
+                    <div>
+                        <span class="text-terminal-blue font-bold">Email:</span> ahmadg77@live.com
+                    </div>
+                    <div>
+                        <span class="text-terminal-blue font-bold">Location:</span> Isfahan, Iran
+                    </div>
+                </div>
+            </div>
+            <div class="terminal-window p-6" data-aos="fade-left">
+                <div class="text-terminal-green mb-2"># Education</div>
+                <div class="mb-4 border-l-2 border-terminal-blue pl-4">
+                    <div class="text-white font-bold">M.Sc. Computer Engineering</div>
+                    <div class="text-sm text-gray-500">University of Isfahan | 2021 - Present</div>
+                    <div class="text-terminal-blue text-sm">GPA: 19.46</div>
+                </div>
+                <div class="border-l-2 border-terminal-blue pl-4">
+                    <div class="text-white font-bold">B.Sc. Computer Engineering</div>
+                    <div class="text-sm text-gray-500">Yazd University | 2017 - 2021</div>
+                    <div class="text-terminal-blue text-sm">GPA: 16.5</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 px-4 bg-white/5">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold mb-10 section-title" data-aos="fade-right">cat ~/skills.json</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="terminal-window p-6" data-aos="zoom-in">
+                    <div class="text-terminal-blue font-bold mb-4 border-b border-white/10 pb-2 flex items-center">
+                        <i class="fas fa-brain mr-2"></i> AI & ML
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-white/10 rounded text-xs">LLMs</span>
+                        <span class="px-2 py-1 bg-white/10 rounded text-xs">Computer Vision</span>
+                        <span class="px-2 py-1 bg-white/10 rounded text-xs">NLP</span>
+                        <span class="px-2 py-1 bg-white/10 rounded text-xs">Langgraph</span>
+                        <span class="px-2 py-1 bg-white/10 rounded text-xs">llama.cpp</span>
+                        <span class="px-2 py-1 bg-white/10 rounded text-xs">RAG</span>
+                        <span class="px-2 py-1 bg-white/10 rounded text-xs">PyTorch</span>
+                        <span class="px-2 py-1 bg-white/10 rounded text-xs">Scikit-learn</span>
+                    </div>
+                </div>
+                <div class="terminal-window p-6" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="text-terminal-blue font-bold mb-4 border-b border-white/10 pb-2 flex items-center">
+                        <i class="fas fa-server mr-2"></i> Infrastructure
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-white/10 rounded text-xs">Docker</span>
+                        <span class="px-2 py-1 bg-white/10 rounded text-xs">Kubernetes</span>
+                        <span class="px-2 py-1 bg-white/10 rounded text-xs">vGPU</span>
+                        <span class="px-2 py-1 bg-white/10 rounded text-xs">Nvidia MIG</span>
+                        <span class="px-2 py-1 bg-white/10 rounded text-xs">DevOps</span>
+                        <span class="px-2 py-1 bg-white/10 rounded text-xs">CI/CD</span>
+                        <span class="px-2 py-1 bg-white/10 rounded text-xs">Helm</span>
+                    </div>
+                </div>
+                <div class="terminal-window p-6" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="text-terminal-blue font-bold mb-4 border-b border-white/10 pb-2 flex items-center">
+                        <i class="fas fa-code mr-2"></i> Development
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-white/10 rounded text-xs">Python</span>
+                        <span class="px-2 py-1 bg-white/10 rounded text-xs">Java</span>
+                        <span class="px-2 py-1 bg-white/10 rounded text-xs">FastAPI</span>
+                        <span class="px-2 py-1 bg-white/10 rounded text-xs">Microservices</span>
+                        <span class="px-2 py-1 bg-white/10 rounded text-xs">Kafka</span>
+                        <span class="px-2 py-1 bg-white/10 rounded text-xs">PostgreSQL</span>
+                        <span class="px-2 py-1 bg-white/10 rounded text-xs">NoSQL</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-20 px-4 max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold mb-10 section-title" data-aos="fade-right">history | grep "work"</h2>
+        <div class="space-y-12">
+            <!-- Exp 1 -->
+            <div class="relative pl-8 border-l border-terminal-blue/30" data-aos="fade-up">
+                <div class="absolute -left-[5px] top-0 h-2.5 w-2.5 rounded-full bg-terminal-blue"></div>
+                <div class="flex flex-col md:flex-row md:justify-between mb-4">
+                    <div>
+                        <h3 class="text-xl font-bold text-white">AI Specialist & Expert</h3>
+                        <div class="text-terminal-blue font-bold">Entekhab Electronic / Arman Innovation</div>
+                    </div>
+                    <div class="text-gray-500 italic">2024/03 - Present</div>
+                </div>
+                <ul class="list-disc list-inside space-y-2 text-gray-400">
+                    <li>Implementation and support of AI in home appliances (refrigerators, dishwashers).</li>
+                    <li>Developed and deployed TTS and STT services.</li>
+                    <li>Implemented RAG systems and Text-Correction services.</li>
+                    <li>Integrated AI services with IoT infrastructure.</li>
+                    <li>Developed internal voice services and Farsi OCR.</li>
+                    <li>Optimized models using llama.cpp and quantization techniques.</li>
+                </ul>
+            </div>
+
+            <!-- Exp 2 -->
+            <div class="relative pl-8 border-l border-terminal-blue/30" data-aos="fade-up">
+                <div class="absolute -left-[5px] top-0 h-2.5 w-2.5 rounded-full bg-terminal-blue/50"></div>
+                <div class="flex flex-col md:flex-row md:justify-between mb-4">
+                    <div>
+                        <h3 class="text-xl font-bold text-white">GPU Resource Management</h3>
+                        <div class="text-terminal-blue font-bold">University of Isfahan</div>
+                    </div>
+                    <div class="text-gray-500 italic">2024/03 - Present</div>
+                </div>
+                <ul class="list-disc list-inside space-y-2 text-gray-400">
+                    <li>Managing large-scale GPU processing clusters for research.</li>
+                    <li>Optimized hardware parameters (Clock/Memory Freq) for specific tasks.</li>
+                    <li>Configured OS and monitoring systems for high availability.</li>
+                    <li>Built custom Docker images for ML pipelines.</li>
+                </ul>
+            </div>
+
+            <!-- Exp 3 -->
+            <div class="relative pl-8 border-l border-terminal-blue/30" data-aos="fade-up">
+                <div class="absolute -left-[5px] top-0 h-2.5 w-2.5 rounded-full bg-terminal-blue/50"></div>
+                <div class="flex flex-col md:flex-row md:justify-between mb-4">
+                    <div>
+                        <h3 class="text-xl font-bold text-white">DevOps & Technical Support</h3>
+                        <div class="text-terminal-blue font-bold">University of Isfahan</div>
+                    </div>
+                    <div class="text-gray-500 italic">2022/11 - 2023/10</div>
+                </div>
+                <ul class="list-disc list-inside space-y-2 text-gray-400">
+                    <li>Served as DevOps consultant for the software group.</li>
+                    <li>Implemented CI/CD pipelines for machine learning users.</li>
+                    <li>Managed containerized environments using Docker.</li>
+                </ul>
+            </div>
+
+            <!-- Exp 4 -->
+            <div class="relative pl-8 border-l border-terminal-blue/30" data-aos="fade-up">
+                <div class="absolute -left-[5px] top-0 h-2.5 w-2.5 rounded-full bg-terminal-blue/30"></div>
+                <div class="flex flex-col md:flex-row md:justify-between mb-4">
+                    <div>
+                        <h3 class="text-xl font-bold text-white">Assembler of HPC & Processing Clusters</h3>
+                        <div class="text-terminal-blue font-bold">Freelance / Tech Hubs</div>
+                    </div>
+                    <div class="text-gray-500 italic">2018/04 - 2020/10</div>
+                </div>
+                <ul class="list-disc list-inside space-y-2 text-gray-400">
+                    <li>Assembled complete gaming and administrative computer systems.</li>
+                    <li>Built large-scale mining rigs and AI processing nodes with custom cooling solutions.</li>
+                    <li>Expertise in hardware selection and performance optimization.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 px-4 bg-white/5">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold mb-10 section-title" data-aos="fade-right">./list_projects.sh</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="terminal-window overflow-hidden" data-aos="flip-left">
+                    <div class="p-6">
+                        <div class="text-terminal-blue text-sm mb-2 font-bold"># Machine Learning</div>
+                        <h3 class="text-xl font-bold text-white mb-4">Goly BTC Prediction Bot</h3>
+                        <p class="text-gray-400 text-sm mb-6">
+                            An advanced trading system that predicts Bitcoin price movements using deep neural networks (LSTM). Achieved 79% accuracy.
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-gray-500">Python • TensorFlow</span>
+                            <a href="https://t.me/golybtcprediction_bot" class="text-terminal-blue hover:underline">View Bot <i class="fas fa-external-link-alt text-[10px]"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 2 -->
+                <div class="terminal-window overflow-hidden" data-aos="flip-left" data-aos-delay="100">
+                    <div class="p-6">
+                        <div class="text-terminal-blue text-sm mb-2 font-bold"># Data Science</div>
+                        <h3 class="text-xl font-bold text-white mb-4">Drug Demand Prediction</h3>
+                        <h4 class="text-sm text-gray-500 mb-4">IAI 2023 Award Winner</h4>
+                        <p class="text-gray-400 text-sm mb-6">
+                            Combined ML and Time Series models to forecast drug demand for 12 hospitals. Used LSTM networks and ensemble techniques.
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-gray-500">R • LSTM • Ensemble</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 3 -->
+                <div class="terminal-window overflow-hidden" data-aos="flip-left" data-aos-delay="200">
+                    <div class="p-6">
+                        <div class="text-terminal-blue text-sm mb-2 font-bold"># Android / NLP</div>
+                        <h3 class="text-xl font-bold text-white mb-4">Goly Document Finder</h3>
+                        <p class="text-gray-400 text-sm mb-6">
+                            Android application for intelligent searching within Farsi documents using advanced text extraction and ranking algorithms.
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-gray-500">Java • Android Studio</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="py-20 px-4 bg-white/5">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold mb-10 section-title" data-aos="fade-right">ls ~/certifications</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="terminal-window p-6" data-aos="fade-up">
+                    <div class="text-terminal-blue font-bold mb-2">The Complete Android Q Java Developer Course</div>
+                    <div class="text-sm text-gray-500 mb-4">Udemy (2020)</div>
+                    <p class="text-gray-400 text-sm">Comprehensive course covering Android development from basics to advanced, including deployment to Play Store.</p>
+                </div>
+                <div class="terminal-window p-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-terminal-blue font-bold mb-2">Django Course for All Skill Levels</div>
+                    <div class="text-sm text-gray-500 mb-4">Dennis Ivy (2022)</div>
+                    <p class="text-gray-400 text-sm">Advanced web development with Django, covering REST APIs, authentication, and complex site features.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Publication & Honors -->
+    <section id="publications" class="py-20 px-4 max-w-6xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-10">
+            <div data-aos="fade-right">
+                <h2 class="text-2xl font-bold mb-6 section-title">cat publications.txt</h2>
+                <div class="terminal-window p-6">
+                    <div class="text-white font-bold mb-2">Forecasting Drug Demand in Hospital Supply Chains</div>
+                    <p class="text-sm text-gray-400 mb-4 italic">A Case Study of 12 Hospitals in Hamedan, Iran (2024)</p>
+                    <p class="text-xs text-gray-500">Investigates deep learning and time-series models for pharmaceutical supply chain optimization.</p>
+                </div>
+            </div>
+            <div data-aos="fade-left">
+                <h2 class="text-2xl font-bold mb-6 section-title">cat honors.log</h2>
+                <div class="terminal-window p-6 space-y-4 text-sm">
+                    <div class="flex items-start gap-3">
+                        <i class="fas fa-trophy text-terminal-blue mt-1"></i>
+                        <div>
+                            <div class="text-white font-bold">3rd Place - Isfahan AI Competition</div>
+                            <div class="text-gray-500">IAI 2023 - Selected among 150 teams</div>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="fas fa-medal text-terminal-blue mt-1"></i>
+                        <div>
+                            <div class="text-white font-bold">1st Place - Drug Consumption Challenge</div>
+                            <div class="text-gray-500">Hamedan Medical Centers Competition</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-4 bg-terminal-blue/5">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-10 section-title" data-aos="fade-up">./contact.sh</h2>
+            <div class="terminal-window p-10" data-aos="zoom-in">
+                <p class="text-xl mb-10 text-gray-300">Ready to build something amazing together?</p>
+                <div class="flex flex-wrap justify-center gap-8 mb-10">
+                    <a href="mailto:ahmadg77@live.com" class="text-2xl hover:text-terminal-blue transition-colors flex flex-col items-center">
+                        <i class="fas fa-envelope mb-2"></i>
+                        <span class="text-sm font-mono">Email</span>
+                    </a>
+                    <a href="https://github.com/AhmadGoly" target="_blank" class="text-2xl hover:text-terminal-blue transition-colors flex flex-col items-center">
+                        <i class="fab fa-github mb-2"></i>
+                        <span class="text-sm font-mono">GitHub</span>
+                    </a>
+                    <a href="https://t.me/golybtcprediction_bot" target="_blank" class="text-2xl hover:text-terminal-blue transition-colors flex flex-col items-center">
+                        <i class="fab fa-telegram mb-2"></i>
+                        <span class="text-sm font-mono">Telegram</span>
+                    </a>
+                </div>
+                <div class="pt-8 border-t border-white/10">
+                    <a href="Resume.pdf" target="_blank" class="inline-flex items-center gap-2 bg-terminal-blue text-white px-8 py-3 rounded hover:bg-terminal-dark-blue transition-all">
+                        <i class="fas fa-file-pdf"></i>
+                        GET FULL RESUME
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 border-t border-white/10 text-center text-gray-600 text-sm">
+        <p>© 2024 Ahmadreza Golkarnoor. All rights reserved.</p>
+        <p class="mt-2">Built with Tailwind CSS & <i class="fas fa-heart text-red-500"></i></p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+
+        // Typing Effect
+        const commandText = "whoami";
+        const typingText = "AI Specialist & Machine Learning Engineer";
+        const heroDescription = "Specializing in LLMs, Computer Vision, and High-Performance GPU Infrastructure. Building the next generation of AI-driven home appliances and predictive systems.";
+        const commandElement = document.getElementById('command-text');
+        const typingElement = document.getElementById('typing-text');
+        const heroDescElement = document.getElementById('hero-desc');
+        const heroContent = document.getElementById('hero-content');
+        const commandCursor = document.getElementById('command-cursor');
+
+        function typeWriter(text, element, speed, callback) {
+            let i = 0;
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                } else if (callback) {
+                    callback();
+                }
+            }
+            type();
+        }
+
+        // Start animation
+        setTimeout(() => {
+            typeWriter(commandText, commandElement, 100, () => {
+                commandCursor.classList.add('hidden');
+                heroContent.classList.remove('hidden');
+                typeWriter(typingText, typingElement, 50, () => {
+                    typeWriter(heroDescription, heroDescElement, 20);
+                });
+            });
+        }, 500);
+    </script>
 </body>
 </html>
